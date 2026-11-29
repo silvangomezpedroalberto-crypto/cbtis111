@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBTis No. 111 "Leona Vicario" | Portal Institucional</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter y Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        guinda: {
+                            DEFAULT: '#7B1E38',
+                            dark: '#5A1327',
+                            light: '#9A2848',
+                            soft: '#FDF2F4'
+                        },
+                        dorado: {
+                            DEFAULT: '#C59B27',
+                            dark: '#A37E1B',
+                            light: '#DFB743',
+                            soft: '#FBF7EB'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados mínimos y utilidades de impresión */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-link-active {
+            color: #7B1E38;
+            font-weight: 600;
+            position: relative;
+        }
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #C59B27;
+            border-radius: 2px;
+        }
+        /* Animaciones suaves de transición de vistas */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .view-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Estilos de impresión limpios para Boleta y Credencial */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-boleta, #printable-boleta * {
+                visibility: visible;
+            }
+            #printable-boleta {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- BARRA INSTITUCIONAL SUPERIOR (SEP / DGETI) -->
+    <div class="bg-guinda-dark text-white text-xs py-1.5 px-4 border-b border-dorado/30 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1">
+            <div class="flex items-center space-x-2">
+                <span class="font-semibold tracking-wider text-dorado-light">SEP</span>
+                <span class="text-white/40">|</span>
+                <span class="text-gray-200">Dirección General de Educación Tecnológica Industrial y de Servicios (DGETI)</span>
+            </div>
+            <div class="flex items-center space-x-4 text-gray-200">
+                <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-dorado"></i> Cancún, Quintana Roo</span>
+                <span class="hidden md:inline text-white/40">|</span>
+                <span class="hidden md:flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5 text-dorado"></i> (998) 9327037</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN PRINCIPAL FIJA -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo e Identidad -->
+                <button onclick="navigateTo('inicio')" class="flex items-center space-x-3 text-left focus:outline-none group">
+                    <div class="w-12 h-12 rounded-xl bg-guinda flex flex-col items-center justify-center text-white shadow-md border-2 border-dorado group-hover:bg-guinda-dark transition">
+                        <span class="text-[10px] font-bold tracking-widest text-dorado-light leading-none">CBTis</span>
+                        <span class="text-lg font-heading font-extrabold leading-tight">111</span>
+                    </div>
+                    <div>
+                        <span class="block font-heading font-bold text-gray-900 text-base sm:text-lg leading-tight">CBTis No. 111</span>
+                        <span class="block text-xs font-medium text-guinda tracking-wide uppercase">"Leona Vicario"</span>
+                    </div>
+                </button>
+
+                <!-- Menú Escritorio -->
+                <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-gray-600">
+                    <button onclick="navigateTo('inicio')" id="nav-inicio" class="nav-btn nav-link-active hover:text-guinda py-2 transition">Inicio</button>
+                    <button onclick="navigateTo('oferta')" id="nav-oferta" class="nav-btn hover:text-guinda py-2 transition">Oferta Educativa</button>
+                    <button onclick="navigateTo('tramites')" id="nav-tramites" class="nav-btn hover:text-guinda py-2 transition">Trámites</button>
+                    <button onclick="navigateTo('calificaciones')" id="nav-calificaciones" class="nav-btn hover:text-guinda py-2 transition">Calificaciones</button>
+                    <button onclick="navigateTo('nuevo-ingreso')" id="nav-nuevo-ingreso" class="nav-btn hover:text-guinda py-2 transition">Nuevo Ingreso</button>
+                </nav>
+
+                <!-- Botón Portal Estudiantil / Perfil -->
+                <div class="hidden lg:flex items-center">
+                    <button onclick="navigateTo('perfil')" id="nav-perfil-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-guinda text-white text-sm font-semibold hover:bg-guinda-dark transition shadow-sm border border-dorado/40">
+                        <i data-lucide="user-check" class="w-4 h-4 text-dorado-light"></i>
+                        <span id="header-user-label">Portal Alumno</span>
+                    </button>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="flex items-center lg:hidden">
+                    <button onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-gray-700 hover:bg-gray-100 focus:outline-none" aria-label="Abrir menú">
+                        <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+            <button onclick="navigateTo('inicio')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-guinda-soft hover:text-guinda flex items-center gap-3">
+                <i data-lucide="home" class="w-4 h-4 text-guinda"></i> Inicio y Avisos
+            </button>
+            <button onclick="navigateTo('oferta')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-guinda-soft hover:text-guinda flex items-center gap-3">
+                <i data-lucide="book-open" class="w-4 h-4 text-guinda"></i> Oferta Educativa (Carreras)
+            </button>
+            <button onclick="navigateTo('tramites')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-guinda-soft hover:text-guinda flex items-center gap-3">
+                <i data-lucide="file-text" class="w-4 h-4 text-guinda"></i> Trámites en Línea
+            </button>
+            <button onclick="navigateTo('calificaciones')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-guinda-soft hover:text-guinda flex items-center gap-3">
+                <i data-lucide="award" class="w-4 h-4 text-guinda"></i> Consulta de Calificaciones
+            </button>
+            <button onclick="navigateTo('nuevo-ingreso')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-guinda-soft hover:text-guinda flex items-center gap-3">
+                <i data-lucide="compass" class="w-4 h-4 text-guinda"></i> Orientación Nuevo Ingreso
+            </button>
+            <div class="pt-2">
+                <button onclick="navigateTo('perfil')" class="w-full px-4 py-3 rounded-xl bg-guinda text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm">
+                    <i data-lucide="user-check" class="w-4 h-4 text-dorado-light"></i>
+                    <span id="mobile-user-label">Acceder a Perfil Escolar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE VISTAS (SPA) -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- 1. SECCIÓN INICIO: INFORMACIÓN GENERAL Y AVISOS           -->
+        <!-- ========================================================= -->
+        <section id="view-inicio" class="view-section active">
+            <!-- Hero Banner Institucional -->
+            <div class="relative bg-gradient-to-br from-guinda-dark via-guinda to-[#5F152B] text-white overflow-hidden">
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#C59B27 1px, transparent 1px); background-size: 24px 24px;"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-dorado/40 text-dorado-light text-xs font-semibold tracking-wide uppercase">
+                                <span class="w-2 h-2 rounded-full bg-dorado"></span>
+                                Bachillerato Tecnológico Bivalente • DGETI
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold leading-tight">
+                                Centro de Bachillerato Tecnológico Industrial y de Servicios No. 111
+                                <span class="block text-dorado-light mt-1">"Leona Vicario"</span>
+                            </h1>
+                            <p class="text-gray-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+                                Formando técnicos profesionales altamente capacitados en Cancún, Quintana Roo, con excelencia académica, valores cívicos y vinculación directa con el sector productivo y superior.
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="navigateTo('oferta')" class="px-6 py-3.5 rounded-xl bg-dorado text-gray-900 font-semibold text-sm hover:bg-dorado-light transition shadow-lg flex items-center gap-2">
+                                    <span>Explorar Carreras Técnicas</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="navigateTo('tramites')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm transition flex items-center gap-2">
+                                    <i data-lucide="file-check" class="w-4 h-4 text-dorado-light"></i>
+                                    <span>Ventanilla de Trámites</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta de Datos Rápidos del Plantel -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
+                                <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                                    <div>
+                                        <span class="text-xs uppercase tracking-wider text-dorado-light font-semibold">Clave de Centro de Trabajo</span>
+                                        <p class="text-xl font-heading font-bold">23DCT0002B</p>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-xl bg-dorado/20 border border-dorado/40 flex items-center justify-center text-dorado-light">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                </div>
+                                <div class="space-y-3 text-sm">
+                                    <div class="flex items-start gap-3">
+                                        <i data-lucide="map-pin" class="w-5 h-5 text-dorado shrink-0 mt-0.5"></i>
+                                        <div>
+                                            <p class="font-semibold text-white">Ubicación del Plantel</p>
+                                            <p class="text-gray-200">Av. Chichén Itzá S/N, Supermanzana 1, Mza. 1, C.P. 77500, Cancún, Benito Juárez, Q. Roo.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i data-lucide="clock" class="w-5 h-5 text-dorado shrink-0 mt-0.5"></i>
+                                        <div>
+                                            <p class="font-semibold text-white">Horarios de Atención Escolar</p>
+                                            <p class="text-gray-200">Turno Matutino: 07:00 – 13:00 hrs</p>
+                                            <p class="text-gray-200">Turno Vespertino: 14:00 – 20:00 hrs</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i data-lucide="mail" class="w-5 h-5 text-dorado shrink-0 mt-0.5"></i>
+                                        <div>
+                                            <p class="font-semibold text-white">Contacto Oficial</p>
+                                            <p class="text-gray-200">servicios.escolares@cbtis111.edu.mx</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estadísticas Clave -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-guinda-soft text-guinda flex items-center justify-center shrink-0">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-heading font-bold text-gray-900">+2,650</p>
+                            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Matrícula Estudiantil</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-dorado-soft text-dorado-dark flex items-center justify-center shrink-0">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-heading font-bold text-gray-900">6</p>
+                            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Carreras Técnicas</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-guinda-soft text-guinda flex items-center justify-center shrink-0">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-heading font-bold text-gray-900">18</p>
+                            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Talleres y Laboratorios</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-dorado-soft text-dorado-dark flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-heading font-bold text-gray-900">+40 Años</p>
+                            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Tradición en Cancún</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Misión, Visión y Valores -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-guinda">Identidad Institucional</span>
+                    <h2 class="text-2xl sm:text-3xl font-heading font-bold text-gray-900 mt-1">Filosofía del Plantel</h2>
+                    <div class="w-16 h-1 bg-dorado mx-auto mt-3 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Misión -->
+                    <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm hover:shadow-md transition">
+                        <div class="w-11 h-11 rounded-xl bg-guinda text-white flex items-center justify-center mb-5">
+                            <i data-lucide="target" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-heading font-bold text-gray-900 mb-3">Misión</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Formar ciudadanos con las capacidades requeridas para propiciar y participar en una sociedad del conocimiento, tanto en el ámbito laboral como en el social, mediante una educación tecnológica bivalente de calidad, pertinente e incluyente.
+                        </p>
+                    </div>
+
+                    <!-- Visión -->
+                    <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm hover:shadow-md transition">
+                        <div class="w-11 h-11 rounded-xl bg-dorado text-white flex items-center justify-center mb-5">
+                            <i data-lucide="eye" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-heading font-bold text-gray-900 mb-3">Visión</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Ser la institución líder en educación media superior tecnológica en Quintana Roo, reconocida por la excelencia académica de sus egresados, la innovación tecnológica de sus talleres y su compromiso con el desarrollo sustentable de la región.
+                        </p>
+                    </div>
+
+                    <!-- Valores -->
+                    <div class="bg-white rounded-2xl p-7 border border-gray-200/80 shadow-sm hover:shadow-md transition">
+                        <div class="w-11 h-11 rounded-xl bg-guinda-dark text-dorado-light flex items-center justify-center mb-5">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-heading font-bold text-gray-900 mb-3">Valores Institucionales</h3>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-dorado"></span> Liderazgo y Vocación de Servicio</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-dorado"></span> Responsabilidad y Disciplina Académica</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-dorado"></span> Honestidad, Ética e Integridad</li>
+                            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-dorado"></span> Respeto, Inclusión y Trabajo Colaborativo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Avisos y Noticias Recientes -->
+            <div class="bg-gray-100/80 border-t border-gray-200 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-guinda">Comunicación Oficial</span>
+                            <h2 class="text-2xl sm:text-3xl font-heading font-bold text-gray-900 mt-1">Avisos y Circulares Recientes</h2>
+                        </div>
+
+                        <!-- Filtros de Categoría -->
+                        <div class="flex flex-wrap gap-2" id="avisos-filters">
+                            <button onclick="filterAvisos('Todos')" class="aviso-filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-guinda text-white transition">Todos</button>
+                            <button onclick="filterAvisos('Académico')" class="aviso-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-guinda transition">Académico</button>
+                            <button onclick="filterAvisos('Becas')" class="aviso-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-guinda transition">Becas</button>
+                            <button onclick="filterAvisos('Eventos')" class="aviso-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-guinda transition">Eventos</button>
+                            <button onclick="filterAvisos('Trámites')" class="aviso-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-guinda transition">Trámites</button>
+                        </div>
+                    </div>
+
+                    <!-- Grid de Avisos -->
+                    <div id="avisos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Renderizado dinámico por JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. SECCIÓN OFERTA EDUCATIVA (PLANES DE ESTUDIO DGETI)     -->
+        <!-- ========================================================= -->
+        <section id="view-oferta" class="view-section py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-guinda">Bachillerato Tecnológico Bivalente</span>
+                    <h1 class="text-2xl sm:text-4xl font-heading font-bold text-gray-900 mt-1">Oferta Educativa y Planes de Estudio</h1>
+                    <p class="text-gray-600 text-sm sm:text-base mt-2">
+                        Al concluir tus 6 semestres en el CBTis No. 111 obtienes tu <strong>Certificado de Bachillerato</strong> (para continuar estudios universitarios) y tu <strong>Título y Cédula Profesional</strong> a nivel Técnico. Selecciona una especialidad para explorar su mapa curricular:
+                    </p>
+                </div>
+
+                <!-- Selector de Carreras (Pestañas) -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8" id="carreras-tabs">
+                    <!-- Botones generados dinámicamente -->
+                </div>
+
+                <!-- Contenedor Detalle de la Carrera Seleccionada -->
+                <div id="carrera-detail-container" class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                    <!-- Contenido dinámico -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. SECCIÓN TRÁMITES ESCOLARES EN LÍNEA                    -->
+        <!-- ========================================================= -->
+        <section id="view-tramites" class="view-section py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-guinda">Departamento de Servicios Escolares</span>
+                    <h1 class="text-2xl sm:text-4xl font-heading font-bold text-gray-900 mt-1">Ventanilla Digital de Trámites</h1>
+                    <p class="text-gray-600 text-sm sm:text-base mt-2">
+                        Solicita tus documentos oficiales en línea sin filas. Completa el formulario con tu matrícula institucional de 14 dígitos para generar tu folio de seguimiento.
+                    </p>
+                </div>
+
+                <!-- Catálogo Rápido de Trámites -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10" id="catalogo-tramites">
+                    <!-- Tarjetas de trámites -->
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Formulario de Solicitud -->
+                    <div class="lg:col-span-5 bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm h-fit">
+                        <div class="flex items-center gap-3 border-b border-gray-100 pb-4 mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-guinda text-white flex items-center justify-center">
+                                <i data-lucide="file-plus" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-heading font-bold text-gray-900">Nueva Solicitud</h2>
+                                <p class="text-xs text-gray-500">Todos los campos son obligatorios</p>
+                            </div>
+                        </div>
+
+                        <form id="form-tramite" onsubmit="handleTramiteSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Tipo de Trámite *</label>
+                                <select id="tramite-tipo" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda focus:border-guinda bg-white">
+                                    <option value="">Selecciona un trámite...</option>
+                                    <option value="Constancia de Estudios con Calificaciones">Constancia de Estudios con Calificaciones</option>
+                                    <option value="Historial Académico / Kardex">Historial Académico / Kardex</option>
+                                    <option value="Reposición de Credencial Escolar">Reposición de Credencial Escolar</option>
+                                    <option value="Justificante de Inasistencias">Justificante de Inasistencias</option>
+                                    <option value="Constancia de Vigencia IMSS (Seguro Facultativo)">Constancia de Vigencia IMSS (Seguro Facultativo)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Matrícula / No. de Control (14 dígitos) *</label>
+                                <input type="text" id="tramite-matricula" maxlength="14" placeholder="Ej. 24323051110142" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda focus:border-guinda font-mono">
+                                <p id="error-matricula" class="hidden text-xs text-red-600 mt-1 font-medium">La matrícula debe contener exactamente 14 dígitos numéricos.</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Nombre Completo del Alumno *</label>
+                                <input type="text" id="tramite-nombre" placeholder="Apellidos y Nombre(s)" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda focus:border-guinda">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Grupo *</label>
+                                    <input type="text" id="tramite-grupo" placeholder="Ej. 4AM-PRG" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda focus:border-guinda uppercase">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Especialidad *</label>
+                                    <select id="tramite-especialidad" required class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda focus:border-guinda bg-white">
+                                        <option value="Programación">Programación</option>
+                                        <option value="Comercio internacional y aduanas">Comercio internacional y aduanas</option>
+                                        <option value="Contabilidad">Contabilidad</option>
+                                        <option value="Gestión e Innovación Turística,">Gestión e Innovación Turística,</option>
+                                        <option value="Soporte y Mantenimiento">Soporte y Mantenimiento</option>
+                                        <option value="Alimentos y Bebidas">Alimentos y Bebidas</option>
+                                        <option value="Enfermeria">Enfermeria</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Correo Electrónico Institucional o Personal *</label>
+                                <input type="email" id="tramite-correo" placeholder="alumno@cbtis111.edu.mx" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda focus:border-guinda">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Motivo o Especificaciones *</label>
+                                <textarea id="tramite-motivo" rows="3" placeholder="Indica brevemente el motivo de tu solicitud (ej. trámite de beca, seguro médico, fechas de justificante)..." required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda focus:border-guinda"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-guinda hover:bg-guinda-dark text-white font-semibold text-sm transition shadow-md flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4 text-dorado-light"></i>
+                                <span>Generar Solicitud y Folio</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Seguimiento de Trámites en Tabla Dinámica -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4 mb-6">
+                                <div>
+                                    <h2 class="text-lg font-heading font-bold text-gray-900">Seguimiento de Solicitudes</h2>
+                                    <p class="text-xs text-gray-500">Consulta el estatus en tiempo real mediante tu folio o matrícula</p>
+                                </div>
+                                <div class="relative w-full sm:w-64">
+                                    <input type="text" id="buscar-folio" onkeyup="renderTramitesTable()" placeholder="Buscar folio o matrícula..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-guinda">
+                                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-2.5"></i>
+                                </div>
+                            </div>
+
+                            <!-- Alerta de último folio generado -->
+                            <div id="folio-alert" class="hidden mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start justify-between gap-3">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                                    <div>
+                                        <p class="text-sm font-bold text-emerald-900">¡Solicitud registrada exitosamente!</p>
+                                        <p class="text-xs text-emerald-800 mt-0.5">Tu folio de seguimiento es: <span id="nuevo-folio-code" class="font-mono font-bold bg-white px-2 py-0.5 rounded border border-emerald-300"></span>. Preséntalo en ventanilla en 24 a 48 hrs hábiles.</p>
+                                    </div>
+                                </div>
+                                <button onclick="document.getElementById('folio-alert').classList.add('hidden')" class="text-emerald-700 hover:text-emerald-900">
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-gray-200 text-[11px] font-bold uppercase tracking-wider text-gray-500 bg-gray-50">
+                                            <th class="py-3 px-3 rounded-tl-lg">Folio</th>
+                                            <th class="py-3 px-3">Trámite</th>
+                                            <th class="py-3 px-3">Alumno / Matrícula</th>
+                                            <th class="py-3 px-3">Fecha</th>
+                                            <th class="py-3 px-3 rounded-tr-lg">Estatus</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabla-tramites-body" class="divide-y divide-gray-100 text-xs">
+                                        <!-- Filas dinámicas -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Nota informativa de ventanilla -->
+                        <div class="bg-dorado-soft border border-dorado/30 rounded-2xl p-5 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-dorado/20 text-dorado-dark flex items-center justify-center shrink-0">
+                                <i data-lucide="info" class="w-5 h-5"></i>
+                            </div>
+                            <div class="text-xs text-gray-700 space-y-1">
+                                <p class="font-bold text-gray-900 text-sm">Requisitos para recoger documentos en ventanilla:</p>
+                                <p>1. Presentar credencial escolar vigente o identificación oficial con fotografía.</p>
+                                <p>2. Proporcionar el número de folio generado en este portal. Horario de entrega: Lunes a Viernes de 08:30 a 13:30 hrs y de 15:00 a 19:30 hrs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. SECCIÓN CONSULTA DE CALIFICACIONES (BOLETA DIGITAL)    -->
+        <!-- ========================================================= -->
+        <section id="view-calificaciones" class="view-section py-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-8 no-print">
+                    <span class="text-xs font-bold uppercase tracking-widest text-guinda">Sistema Integral de Control Escolar (SISEEMS)</span>
+                    <h1 class="text-2xl sm:text-4xl font-heading font-bold text-gray-900 mt-1">Consulta de Boleta Digital</h1>
+                    <p class="text-gray-600 text-sm sm:text-base mt-2">
+                        Ingresa tu número de control (14 dígitos) para visualizar tus evaluaciones parciales, porcentaje de asistencia y promedio general del periodo vigente.
+                    </p>
+                </div>
+
+                <!-- Buscador de Matrícula -->
+                <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm mb-8 no-print">
+                    <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-end">
+                        <div class="flex-grow">
+                            <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5">Número de Control / Matrícula</label>
+                            <div class="relative">
+                                <input type="text" id="boleta-matricula-input" maxlength="14" placeholder="Ingresa los 14 dígitos de tu matrícula (Ej. 24323051110142)" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-guinda">
+                                <i data-lucide="hash" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="buscarBoleta()" class="px-6 py-3 rounded-xl bg-guinda hover:bg-guinda-dark text-white font-semibold text-sm transition shadow-sm flex items-center gap-2">
+                                <i data-lucide="search" class="w-4 h-4"></i>
+                                <span>Consultar Boleta</span>
+                            </button>
+                            <button onclick="cargarBoletaEjemplo()" class="px-4 py-3 rounded-xl bg-dorado-soft hover:bg-dorado/20 text-dorado-dark border border-dorado/40 font-semibold text-sm transition flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <span>Cargar datos de ejemplo</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="boleta-error" class="hidden text-xs text-red-600 mt-2 font-medium"></p>
+                </div>
+
+                <!-- Vista Previa de Boleta Oficial (Imprimible) -->
+                <div id="printable-boleta" class="hidden bg-white rounded-2xl border border-gray-200 shadow-md overflow-hidden">
+                    <!-- Encabezado Institucional de Boleta -->
+                    <div class="bg-guinda text-white p-6 sm:p-8 border-b-4 border-dorado">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-dorado-light font-bold">Secretaría de Educación Pública • DGETI</p>
+                                <h2 class="text-xl sm:text-2xl font-heading font-bold mt-0.5">CBTis No. 111 "Leona Vicario"</h2>
+                                <p class="text-xs text-gray-200 mt-1">BOLETA DE CALIFICACIONES PARCIALES • CICLO ESCOLAR 2026-2027</p>
+                            </div>
+                            <button onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold border border-white/25 flex items-center gap-2 transition">
+                                <i data-lucide="printer" class="w-4 h-4 text-dorado-light"></i>
+                                <span>Imprimir / Guardar PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Datos del Estudiante -->
+                    <div class="p-6 sm:p-8 bg-gray-50 border-b border-gray-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                        <div>
+                            <span class="text-gray-500 block uppercase font-semibold">Nombre del Alumno</span>
+                            <span id="boleta-alumno-nombre" class="font-bold text-gray-900 text-sm mt-0.5 block"></span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 block uppercase font-semibold">Número de Control</span>
+                            <span id="boleta-alumno-matricula" class="font-mono font-bold text-guinda text-sm mt-0.5 block"></span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 block uppercase font-semibold">Carrera Técnica</span>
+                            <span id="boleta-alumno-carrera" class="font-bold text-gray-900 text-sm mt-0.5 block"></span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 block uppercase font-semibold">Semestre / Grupo / Turno</span>
+                            <span id="boleta-alumno-grupo" class="font-bold text-gray-900 text-sm mt-0.5 block"></span>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de Calificaciones -->
+                    <div class="p-6 sm:p-8 overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b-2 border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-600">
+                                    <th class="py-3 px-3">Clave</th>
+                                    <th class="py-3 px-3">Asignatura / Submódulo</th>
+                                    <th class="py-3 px-3 text-center">Parcial 1</th>
+                                    <th class="py-3 px-3 text-center">Parcial 2</th>
+                                    <th class="py-3 px-3 text-center">Parcial 3</th>
+                                    <th class="py-3 px-3 text-center">Promedio</th>
+                                    <th class="py-3 px-3 text-center">Asistencia</th>
+                                    <th class="py-3 px-3 text-center">Estatus</th>
+                                </tr>
+                            </thead>
+                            <tbody id="boleta-materias-body" class="divide-y divide-gray-100 text-sm">
+                                <!-- Materias dinámicas -->
+                            </tbody>
+                        </table>
+
+                        <!-- Resumen de Promedio General -->
+                        <div class="mt-8 pt-6 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                            <div class="text-xs text-gray-500">
+                                <p>Documento informativo generado electrónicamente por el Portal Académico CBTis 111.</p>
+                                <p>Escala de calificación: 5.0 (Reprobatoria) a 10.0 (Excelente). Mínimo aprobatorio: 6.0.</p>
+                            </div>
+                            <div class="flex items-center gap-6 bg-guinda-soft px-6 py-4 rounded-2xl border border-guinda/20">
+                                <div>
+                                    <span class="block text-xs font-bold uppercase text-guinda">Asistencia Global</span>
+                                    <span id="boleta-asistencia-global" class="text-xl font-heading font-extrabold text-gray-900"></span>
+                                </div>
+                                <div class="h-10 w-px bg-guinda/20"></div>
+                                <div>
+                                    <span class="block text-xs font-bold uppercase text-guinda">Promedio General</span>
+                                    <span id="boleta-promedio-general" class="text-2xl font-heading font-extrabold text-guinda"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. SECCIÓN ORIENTACIÓN NUEVO INGRESO (GUÍA, FAQ Y BUZÓN)  -->
+        <!-- ========================================================= -->
+        <section id="view-nuevo-ingreso" class="view-section py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-guinda">Aspirantes Ciclo Escolar</span>
+                    <h1 class="text-2xl sm:text-4xl font-heading font-bold text-gray-900 mt-1">Guía de Orientación para Nuevo Ingreso</h1>
+                    <p class="text-gray-600 text-sm sm:text-base mt-2">
+                        Todo lo que necesitas saber para formar parte de la comunidad "Leona Vicario" en Cancún: etapas de admisión, reglamentos, becas y resolución de dudas.
+                    </p>
+                </div>
+
+                <!-- Paso a paso del Proceso de Admisión -->
+                <div class="mb-14">
+                    <h2 class="text-xl font-heading font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <i data-lucide="milestone" class="w-5 h-5 text-guinda"></i>
+                        <span>Etapas del Proceso de Admisión</span>
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm relative">
+                            <span class="w-8 h-8 rounded-full bg-guinda text-white font-heading font-bold text-sm flex items-center justify-center mb-4">1</span>
+                            <h3 class="font-heading font-bold text-gray-900 text-base mb-2">Registro y Ficha</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">Realiza tu pre-registro en la plataforma estatal PAEMS Quintana Roo, elige al CBTis No. 111 como primera opción y descarga tu pase de examen.</p>
+                            <span class="inline-block mt-3 text-[11px] font-semibold text-guinda bg-guinda-soft px-2.5 py-1 rounded-md">Febrero – Abril</span>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm relative">
+                            <span class="w-8 h-8 rounded-full bg-guinda text-white font-heading font-bold text-sm flex items-center justify-center mb-4">2</span>
+                            <h3 class="font-heading font-bold text-gray-900 text-base mb-2">Examen de Selección</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">Presenta la evaluación diagnóstica EXANI-I en la sede y horario asignados en tu pase. Lleva identificación oficial con fotografía y lápiz del 2½.</p>
+                            <span class="inline-block mt-3 text-[11px] font-semibold text-guinda bg-guinda-soft px-2.5 py-1 rounded-md">Mayo</span>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm relative">
+                            <span class="w-8 h-8 rounded-full bg-dorado text-white font-heading font-bold text-sm flex items-center justify-center mb-4">3</span>
+                            <h3 class="font-heading font-bold text-gray-900 text-base mb-2">Publicación e Inscripción</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">Consulta tu folio de asignación. Acude al plantel con acta de nacimiento, CURP, certificado de secundaria y comprobante de domicilio para formalizar inscripción.</p>
+                            <span class="inline-block mt-3 text-[11px] font-semibold text-dorado-dark bg-dorado-soft px-2.5 py-1 rounded-md">Julio</span>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm relative">
+                            <span class="w-8 h-8 rounded-full bg-guinda-dark text-dorado-light font-heading font-bold text-sm flex items-center justify-center mb-4">4</span>
+                            <h3 class="font-heading font-bold text-gray-900 text-base mb-2">Curso Propedéutico</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">Asiste al curso de inducción obligatorio en habilidades matemáticas, comprensión lectora y recorrido por talleres antes del inicio oficial de clases.</p>
+                            <span class="inline-block mt-3 text-[11px] font-semibold text-guinda bg-guinda-soft px-2.5 py-1 rounded-md">Agosto</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ + Buzón de Dudas Rápidas -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Acordeón FAQ -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <h2 class="text-xl font-heading font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="help-circle" class="w-5 h-5 text-guinda"></i>
+                            <span>Preguntas Frecuentes (FAQ)</span>
+                        </h2>
+                        <div id="faq-accordion" class="space-y-3">
+                            <!-- Items dinámicos -->
+                        </div>
+                    </div>
+
+                    <!-- Buzón de Dudas Rápidas -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm sticky top-24">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-dorado-soft text-dorado-dark flex items-center justify-center">
+                                    <i data-lucide="message-square-question" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-heading font-bold text-gray-900">Buzón de Orientación</h3>
+                                    <p class="text-xs text-gray-500">¿Tienes alguna duda específica? Escríbenos</p>
+                                </div>
+                            </div>
+
+                            <form id="form-dudas" onsubmit="handleDudaSubmit(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Nombre del Aspirante o Tutor *</label>
+                                    <input type="text" id="duda-nombre" required placeholder="Tu nombre completo" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Correo de Contacto *</label>
+                                    <input type="email" id="duda-correo" required placeholder="correo@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Tema de Consulta *</label>
+                                    <select id="duda-tema" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-guinda">
+                                        <option value="Proceso de Admisión y Fichas">Proceso de Admisión y Fichas</option>
+                                        <option value="Elección de Carrera Técnica">Elección de Carrera Técnica</option>
+                                        <option value="Uniformes y Reglamento">Uniformes y Reglamento</option>
+                                        <option value="Becas Benito Juárez">Becas Benito Juárez</option>
+                                        <option value="Otro tema">Otro tema</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Tu Pregunta *</label>
+                                    <textarea id="duda-mensaje" rows="3" required placeholder="Escribe aquí tu consulta..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda"></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-3 rounded-xl bg-guinda hover:bg-guinda-dark text-white font-semibold text-sm transition shadow-sm">
+                                    Enviar Consulta a Orientación
+                                </button>
+                            </form>
+
+                            <!-- Confirmación inmediata -->
+                            <div id="duda-confirmacion" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                                <p class="font-bold flex items-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i> Consulta recibida por Orientación Educativa</p>
+                                <p class="mt-1">Hemos registrado tu pregunta bajo el ticket <span id="duda-ticket" class="font-mono font-bold"></span>. Un orientador te responderá a la brevedad a tu correo electrónico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. SECCIÓN PERFIL ESCOLAR DEL ALUMNO (PORTAL ESTUDIANTIL) -->
+        <!-- ========================================================= -->
+        <section id="view-perfil" class="view-section py-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- VISTA DE ACCESO / REGISTRO (Cuando no hay sesión activa) -->
+                <div id="perfil-login-view" class="max-w-md mx-auto bg-white rounded-2xl border border-gray-200 p-8 shadow-md">
+                    <div class="text-center mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-guinda text-white flex items-center justify-center mx-auto mb-3 border-2 border-dorado shadow">
+                            <i data-lucide="user-check" class="w-7 h-7 text-dorado-light"></i>
+                        </div>
+                        <h1 class="text-2xl font-heading font-bold text-gray-900">Portal Estudiantil</h1>
+                        <p class="text-xs text-gray-500 mt-1">Accede a tu Credencial Digital, Horario y Expediente Académico</p>
+                    </div>
+
+                    <!-- Pestañas Login / Crear Perfil -->
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-gray-100 rounded-xl mb-6 text-xs font-semibold">
+                        <button onclick="switchAuthTab('login')" id="tab-auth-login" class="py-2 rounded-lg bg-white text-guinda shadow-sm transition">Iniciar Sesión</button>
+                        <button onclick="switchAuthTab('register')" id="tab-auth-register" class="py-2 rounded-lg text-gray-600 hover:text-gray-900 transition">Crear Perfil</button>
+                    </div>
+
+                    <!-- Formulario Login -->
+                    <form id="form-login-alumno" onsubmit="handleLoginAlumno(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Matrícula Institucional (14 dígitos)</label>
+                            <input type="text" id="login-matricula" maxlength="14" required placeholder="Ej. 24323051110142" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-guinda">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Contraseña / NIP Escolar</label>
+                            <input type="password" id="login-nip" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-guinda hover:bg-guinda-dark text-white font-semibold text-sm transition shadow-sm">
+                            Ingresar a mi Perfil
+                        </button>
+                    </form>
+
+                    <!-- Formulario Registro Rápido de Perfil -->
+                    <form id="form-register-alumno" onsubmit="handleRegisterAlumno(event)" class="hidden space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Nombre Completo *</label>
+                            <input type="text" id="reg-nombre" required placeholder="Ej. Valeria Sofía Méndez Pech" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-guinda">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Matrícula (14 díg.) *</label>
+                                <input type="text" id="reg-matricula" maxlength="14" required placeholder="24323051110142" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-guinda">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">CURP *</label>
+                                <input type="text" id="reg-curp" maxlength="18" required placeholder="MEPV080514MQR..." class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-mono uppercase focus:outline-none focus:ring-2 focus:ring-guinda">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Especialidad *</label>
+                                <select id="reg-carrera" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-guinda">
+                                    <option value="Programación">Programación</option>
+                                    <option value="Comercio internacional y aduanas">Comercio internacional y aduanas</option>
+                                    <option value="Contabilidad">Contabilidad</option>
+                                    <option value="Gestión e Innovación Turística">Gestión e Innovación Turística</option>
+                                    <option value="Soporte y Mantenimiento">Soporte y Mantenimiento</option>
+                                    <option value="Alimentos y Bebidas">Alimentos y Bebidas</option>
+                                    <option value="Enfermeria">Enfermeria</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Semestre y Grupo *</label>
+                                <input type="text" id="reg-grupo" required placeholder="4° Semestre • 4AM" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-guinda">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 uppercase mb-1">Turno *</label>
+                            <select id="reg-turno" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-guinda">
+                                <option value="Matutino">Matutino (07:00 - 14:00 hrs)</option>
+                                <option value="Vespertino">Vespertino (14:00 - 21:00 hrs)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-guinda hover:bg-guinda-dark text-white font-semibold text-sm transition shadow-sm">
+                            Crear y Abrir Perfil Escolar
+                        </button>
+                    </form>
+
+                    <!-- Botón Acceso Rápido Demostración -->
+                    <div class="mt-6 pt-5 border-t border-gray-100 text-center">
+                        <p class="text-xs text-gray-500 mb-2.5">¿Deseas explorar el portal sin capturar datos?</p>
+                        <button onclick="loginDemoAlumno()" class="w-full py-2.5 px-4 rounded-xl bg-dorado-soft hover:bg-dorado/20 text-dorado-dark border border-dorado/40 font-semibold text-xs transition flex items-center justify-center gap-2">
+                            <i data-lucide="zap" class="w-4 h-4"></i>
+                            <span>Acceso Rápido de Demostración</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VISTA DEL DASHBOARD DEL PERFIL ESCOLAR (Cuando inicia sesión) -->
+                <div id="perfil-dashboard-view" class="hidden space-y-8">
+                    <!-- Barra superior de bienvenida -->
+                    <div class="bg-white rounded-2xl border border-gray-200 p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-guinda text-white font-heading font-bold text-lg flex items-center justify-center border-2 border-dorado" id="dash-avatar">
+                                VS
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h1 class="text-xl font-heading font-bold text-gray-900" id="dash-nombre">Valeria Sofía Méndez Pech</h1>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Inscrito Activo</span>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-0.5">Expediente Digital Estudiantil • CBTis No. 111 Cancún</p>
+                            </div>
+                        </div>
+                        <button onclick="logoutAlumno()" class="px-4 py-2 rounded-xl border border-gray-300 hover:bg-gray-100 text-xs font-semibold text-gray-700 flex items-center gap-2 transition">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                            <span>Cerrar Sesión</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <!-- Columna Izquierda: Credencial Digital Escolar con QR -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-gradient-to-br from-guinda-dark via-guinda to-[#591326] rounded-3xl p-6 text-white shadow-xl border-2 border-dorado/60 relative overflow-hidden">
+                                <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-dorado/10"></div>
+                                <!-- Header Credencial -->
+                                <div class="flex justify-between items-center border-b border-white/20 pb-4 mb-5">
+                                    <div>
+                                        <span class="text-[10px] font-bold tracking-widest uppercase text-dorado-light block">SEP • DGETI • QUINTANA ROO</span>
+                                        <span class="font-heading font-bold text-base">CBTis No. 111 "Leona Vicario"</span>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-dorado text-gray-900 font-bold text-[10px] uppercase">Credencial Digital</span>
+                                </div>
+
+                                <!-- Foto Simulada + Datos -->
+                                <div class="flex items-center gap-4 mb-5">
+                                    <div class="w-20 h-24 rounded-2xl bg-white/15 border border-white/30 flex flex-col items-center justify-center shrink-0">
+                                        <i data-lucide="user" class="w-10 h-10 text-dorado-light"></i>
+                                        <span class="text-[9px] uppercase tracking-wider text-gray-200 mt-1">Foto Oficial</span>
+                                    </div>
+                                    <div class="space-y-1 text-xs">
+                                        <p class="text-dorado-light uppercase text-[10px] font-bold">Estudiante</p>
+                                        <p class="font-heading font-bold text-base leading-snug" id="cred-nombre"></p>
+                                        <p class="text-gray-200" id="cred-carrera"></p>
+                                        <p class="text-gray-300 font-mono text-[11px]" id="cred-grupo"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Detalles + QR SVG -->
+                                <div class="bg-white rounded-2xl p-4 text-gray-900 flex items-center justify-between gap-4">
+                                    <div class="space-y-1.5 text-xs">
+                                        <div>
+                                            <span class="text-[10px] font-bold uppercase text-gray-400 block">Matrícula / No. Control</span>
+                                            <span class="font-mono font-bold text-guinda text-sm" id="cred-matricula"></span>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] font-bold uppercase text-gray-400 block">CURP</span>
+                                            <span class="font-mono font-semibold text-gray-700 text-[11px]" id="cred-curp"></span>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] font-bold uppercase text-gray-400 block">Vigencia</span>
+                                            <span class="font-semibold text-emerald-700 text-[11px]">Ciclo Escolar 2026 - 2027</span>
+                                        </div>
+                                    </div>
+                                    <!-- Código QR Institucional SVG -->
+                                    <div class="shrink-0 text-center">
+                                        <div class="w-20 h-20 p-1.5 bg-white border border-gray-200 rounded-xl flex items-center justify-center">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full fill-gray-900">
+                                                <rect x="10" y="10" width="25" height="25" fill="none" stroke="#111827" stroke-width="6"/>
+                                                <rect x="18" y="18" width="9" height="9"/>
+                                                <rect x="65" y="10" width="25" height="25" fill="none" stroke="#111827" stroke-width="6"/>
+                                                <rect x="73" y="18" width="9" height="9"/>
+                                                <rect x="10" y="65" width="25" height="25" fill="none" stroke="#111827" stroke-width="6"/>
+                                                <rect x="18" y="73" width="9" height="9"/>
+                                                <rect x="45" y="12" width="10" height="10"/>
+                                                <rect x="45" y="30" width="10" height="15"/>
+                                                <rect x="12" y="45" width="15" height="10"/>
+                                                <rect x="35" y="50" width="15" height="10"/>
+                                                <rect x="60" y="45" width="12" height="12"/>
+                                                <rect x="80" y="50" width="10" height="20"/>
+                                                <rect x="45" y="70" width="15" height="10"/>
+                                                <rect x="68" y="75" width="20" height="15"/>
+                                            </svg>
+                                        </div>
+                                        <span class="text-[9px] font-mono text-gray-500 mt-1 block">ID-VERIFICADO</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha: Resumen Académico, Horario y Accesos -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <!-- Tarjetas de Indicadores -->
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+                                    <span class="text-xs font-semibold text-gray-500 block">Avance de Créditos</span>
+                                    <span class="text-2xl font-heading font-bold text-guinda mt-1 block">68%</span>
+                                    <span class="text-[11px] text-gray-400">192 / 280 créditos</span>
+                                </div>
+                                <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+                                    <span class="text-xs font-semibold text-gray-500 block">Promedio Acumulado</span>
+                                    <span class="text-2xl font-heading font-bold text-gray-900 mt-1 block">9.2</span>
+                                    <span class="text-[11px] text-emerald-600 font-medium">Sin adeudos</span>
+                                </div>
+                                <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
+                                    <span class="text-xs font-semibold text-gray-500 block">Seguro IMSS</span>
+                                    <span class="text-lg font-heading font-bold text-emerald-700 mt-1 block">Vigente</span>
+                                    <span class="text-[11px] text-gray-400">NSS Activo</span>
+                                </div>
+                            </div>
+
+                            <!-- Horario de Clases Semanal -->
+                            <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h2 class="text-base font-heading font-bold text-gray-900 flex items-center gap-2">
+                                        <i data-lucide="calendar-days" class="w-5 h-5 text-guinda"></i>
+                                        <span>Horario Semanal Asignado</span>
+                                    </h2>
+                                    <span class="text-xs font-semibold text-guinda bg-guinda-soft px-3 py-1 rounded-lg" id="dash-turno-badge">Turno Matutino</span>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left border-collapse text-xs">
+                                        <thead>
+                                            <tr class="bg-gray-50 border-b border-gray-200 text-gray-600 font-bold uppercase">
+                                                <th class="py-2.5 px-3">Hora</th>
+                                                <th class="py-2.5 px-3">Lunes</th>
+                                                <th class="py-2.5 px-3">Martes</th>
+                                                <th class="py-2.5 px-3">Miércoles</th>
+                                                <th class="py-2.5 px-3">Jueves</th>
+                                                <th class="py-2.5 px-3">Viernes</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="dash-horario-body" class="divide-y divide-gray-100 text-gray-700">
+                                            <!-- Horario dinámico -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Acciones Rápidas desde el Perfil -->
+                            <div class="flex flex-wrap gap-3">
+                                <button onclick="verMiBoletaDesdePerfil()" class="px-5 py-2.5 rounded-xl bg-guinda text-white text-xs font-semibold hover:bg-guinda-dark transition flex items-center gap-2 shadow-sm">
+                                    <i data-lucide="file-spreadsheet" class="w-4 h-4 text-dorado-light"></i>
+                                    <span>Ver mi Boleta Oficial</span>
+                                </button>
+                                <button onclick="navigateTo('tramites')" class="px-5 py-2.5 rounded-xl bg-white border border-gray-300 text-gray-800 text-xs font-semibold hover:bg-gray-50 transition flex items-center gap-2">
+                                    <i data-lucide="folder-check" class="w-4 h-4 text-guinda"></i>
+                                    <span>Solicitar Constancia / Trámite</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DETALLE DE AVISO -->
+    <div id="aviso-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-gray-100 relative animate-fadeIn">
+            <button onclick="closeAvisoModal()" class="absolute top-5 right-5 p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="flex items-center gap-2 mb-3">
+                <span id="modal-aviso-cat" class="px-3 py-1 rounded-full text-xs font-bold bg-guinda-soft text-guinda"></span>
+                <span id="modal-aviso-fecha" class="text-xs text-gray-500"></span>
+            </div>
+            <h3 id="modal-aviso-titulo" class="text-xl sm:text-2xl font-heading font-bold text-gray-900 mb-4"></h3>
+            <div id="modal-aviso-contenido" class="text-sm text-gray-600 space-y-3 leading-relaxed border-t border-gray-100 pt-4"></div>
+            <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                <span class="text-xs font-semibold text-gray-500">Atentamente: Dirección del Plantel</span>
+                <button onclick="closeAvisoModal()" class="px-5 py-2 rounded-xl bg-guinda text-white text-xs font-semibold hover:bg-guinda-dark transition">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="bg-gray-900 text-gray-300 border-t-4 border-dorado mt-auto no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-guinda flex flex-col items-center justify-center text-white border border-dorado">
+                            <span class="text-[8px] font-bold text-dorado-light leading-none">CBTis</span>
+                            <span class="text-sm font-heading font-extrabold leading-tight">111</span>
+                        </div>
+                        <div>
+                            <p class="font-heading font-bold text-white text-sm">CBTis No. 111 "Leona Vicario"</p>
+                            <p class="text-xs text-dorado-light">DGETI • SEP México</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Institución pública de Educación Media Superior Tecnológica comprometida con la formación integral de los jóvenes de Cancún, Quintana Roo.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-heading font-semibold text-sm mb-3">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('inicio')" class="hover:text-dorado-light transition">Inicio e Identidad</button></li>
+                        <li><button onclick="navigateTo('oferta')" class="hover:text-dorado-light transition">Planes de Estudio DGETI</button></li>
+                        <li><button onclick="navigateTo('tramites')" class="hover:text-dorado-light transition">Ventanilla de Trámites</button></li>
+                        <li><button onclick="navigateTo('calificaciones')" class="hover:text-dorado-light transition">Consulta de Calificaciones</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-heading font-semibold text-sm mb-3">Comunidad Escolar</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('nuevo-ingreso')" class="hover:text-dorado-light transition">Guía Nuevo Ingreso</button></li>
+                        <li><button onclick="navigateTo('perfil')" class="hover:text-dorado-light transition">Credencial Digital y Perfil</button></li>
+                        <li><span class="text-gray-400">Becas Benito Juárez (Enlace Plantel)</span></li>
+                        <li><span class="text-gray-400">Servicio Social y Prácticas Profesionales</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-heading font-semibold text-sm mb-3">Contacto y Ubicación</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-dorado shrink-0 mt-0.5"></i>
+                            <span>Av. Chichén Itzá S/N, SM 1, C.P. 77500, Cancún, Quintana Roo.</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-dorado shrink-0"></i>
+                            <span>(998) 9327037 / Ext. 102</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-dorado shrink-0"></i>
+                            <span>contacto@cbtis111.edu.mx</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2">
+                <p>© 2026 CBTis No. 111 "Leona Vicario" — Todos los derechos reservados.</p>
+                <p>Subsecretaría de Educación Media Superior • DGETI Quintana Roo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- LÓGICA DE APLICACIÓN JAVASCRIPT                           -->
+    <!-- ========================================================= -->
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // ---------------------------------------------------------
+        // BASE DE DATOS SIMULADA (AVISOS, CARRERAS, TRÁMITES, ALUMNOS)
+        // ---------------------------------------------------------
+
+        const avisosData = [
+            {
+                id: 1,
+                categoria: 'Becas',
+                fecha: '18 Nov 2026',
+                titulo: 'Entrega de Tarjetas Banco del Bienestar — Beca Universal Benito Juárez',
+                resumen: 'Se convoca a los alumnos de primer y tercer semestre con estatus activo a revisar el calendario por grupo para la recepción de su medio de pago.',
+                contenido: '<p>El Departamento de Servicios Escolares informa a toda la comunidad estudiantil beneficiaria de la <strong>Beca Universal para el Bienestar Benito Juárez</strong> que la entrega de tarjetas se llevará a cabo en el Auditorio del Plantel.</p><p><strong>Requisitos indispensables:</strong></p><ul class="list-disc pl-5 space-y-1"><li>Acudir acompañado de madre, padre o tutor legal (en caso de ser menor de edad).</li><li>Identificación oficial vigente del tutor (INE) en original y dos copias.</li><li>Credencial escolar vigente del estudiante y comprobante de cita impreso.</li></ul>'
+            },
+            {
+                id: 2,
+                categoria: 'Académico',
+                fecha: '15 Nov 2026',
+                titulo: 'Periodo de Captura y Revisión de Calificaciones del Segundo Parcial',
+                resumen: 'Consulta tu boleta digital en este portal y verifica tus evaluaciones parciales y asistencias antes del cierre de actas.',
+                contenido: '<p>Se comunica a los estudiantes de ambos turnos (Matutino y Vespertino) que ya se encuentran reflejadas las calificaciones correspondientes al <strong>Segundo Parcial</strong> en el sistema de Boleta Digital.</p><p>En caso de requerir alguna aclaración sobre calificación o registro de asistencia, deberás acudir directamente con el docente titular de la asignatura dentro de los próximos 3 días hábiles.</p>'
+            },
+            {
+                id: 3,
+                categoria: 'Eventos',
+                fecha: '10 Nov 2026',
+                titulo: 'Encuentro Nacional de Arte y Cultura DGETI — Fase Local CBTis 111',
+                resumen: 'Participa en las disciplinas de declamación, oratoria, fotografía, pintura, danza folklórica y canto. Inscripciones abiertas.',
+                contenido: '<p>La Oficina de Promoción Cultural y Deportiva invita a todos los estudiantes inscritos a representar orgullosamente al <strong>CBTis No. 111 "Leona Vicario"</strong> en la etapa local del ENAC 2026.</p><p>Los ganadores obtendrán su pase directo a la etapa estatal en la ciudad de Chetumal. Regístrate en la coordinación cultural de 10:00 a 16:00 hrs.</p>'
+            },
+            {
+                id: 4,
+                categoria: 'Trámites',
+                fecha: '05 Nov 2026',
+                titulo: 'Actualización de Vigencia de Seguro Facultativo IMSS',
+                resumen: 'Todos los alumnos inscritos tienen derecho a atención médica gratuita en el IMSS. Verifica tu Número de Seguridad Social (NSS).',
+                contenido: '<p>Por disposición oficial, todo estudiante inscrito en el CBTis No. 111 cuenta con cobertura médica del <strong>Seguro Facultativo del IMSS</strong>.</p><p>Si aún no has dado de alta tu NSS en Servicios Escolares o necesitas tu constancia de vigencia de derechos, solicítala a través de nuestra Ventanilla Digital en la sección de Trámites.</p>'
+            },
+            {
+                id: 5,
+                categoria: 'Académico',
+                fecha: '02 Nov 2026',
+                titulo: 'Convocatoria de Servicio Social y Prácticas Profesionales (5° y 6° Semestre)',
+                resumen: 'Consulta el catálogo de dependencias públicas y empresas vinculadas en Cancún para liberar tu Servicio Social.',
+                contenido: '<p>La Oficina de Vinculación con el Sector Productivo informa a los alumnos de 5° semestre que ya pueden iniciar su trámite de asignación de <strong>Servicio Social (480 horas)</strong>.</p><p>Contamos con convenios activos en hoteles de la Zona Hotelera, dependencias municipales, despachos contables y empresas tecnológicas.</p>'
+            },
+            {
+                id: 6,
+                categoria: 'Eventos',
+                fecha: '28 Oct 2026',
+                titulo: 'Feria Profesiográfica y Vocacional Universitaria Cancún 2026',
+                resumen: 'Más de 20 universidades públicas y privadas presentarán su oferta de licenciaturas e ingenierías en la plaza cívica del plantel.',
+                contenido: '<p>Dirigido especialmente a alumnos de 5° y 6° semestre. Conoce los planes de estudio, becas universitarias y fechas de admisión de instituciones como el Instituto Tecnológico de Cancún, Universidad del Caribe, UQROO y Politécnica de Quintana Roo.</p>'
+            }
+        ];
+
+        const carrerasData = [
+            {
+                id: 'Programacion',
+                nombre: 'Programación',
+                clave: 'PRG-DGETI',
+                icon: 'code-2',
+                descripcion: 'Forma técnicos capaces de analizar, diseñar, desarrollar, instalar y mantener software de aplicación tomando como base los requerimientos del usuario, utilizando lenguajes de programación modernos, bases de datos y desarrollo web/móvil.',
+                perfilEgreso: 'El egresado será capaz de desarrollar sistemas web responsivos, gestionar bases de datos relacionales, programar aplicaciones móviles y aplicar metodologías ágiles de ingeniería de software.',
+                campoLaboral: 'Empresas de desarrollo de software, departamentos de TI en hotelería y turismo en Cancún, agencias digitales, soporte de sistemas empresariales y desarrollo independiente (freelance).',
+                semestres: [
+                    { num: '1° Semestre', tronco: ['Álgebra', 'Inglés I', 'Química I', 'Tecnologías de la Información y Comunicación', 'Lógica', 'Lectura, Expresión Oral y Escrita I'], modulo: 'Inicio de Formación Básica (Tronco Común)' },
+                    { num: '2° Semestre', tronco: ['Geometría y Trigonometría', 'Inglés II', 'Química II', 'Lectura, Expresión Oral y Escrita II'], modulo: 'Módulo I: Desarrolla software de aplicación con programación estructurada (Submódulos 1 y 2)' },
+                    { num: '3° Semestre', tronco: ['Geometría Analítica', 'Inglés III', 'Biología', 'Ética'], modulo: 'Módulo II: Desarrolla software de aplicación con programación orientada a objetos' },
+                    { num: '4° Semestre', tronco: ['Cálculo Diferencial', 'Inglés IV', 'Física I', 'Ecología'], modulo: 'Módulo III: Desarrolla aplicaciones web con conexión a bases de datos' },
+                    { num: '5° Semestre', tronco: ['Cálculo Integral', 'Inglés V', 'Física II', 'Ciencia, Tecnología, Sociedad y Valores'], modulo: 'Módulo IV: Desarrolla software de aplicación web con almacenamiento persistente de datos' },
+                    { num: '6° Semestre', tronco: ['Probabilidad y Estadística', 'Temas de Filosofía', 'Asignatura Propedéutica'], modulo: 'Módulo V: Desarrolla aplicaciones para dispositivos móviles (Android / Multiplataforma)' }
+                ]
+            },
+            {
+            id: 'comercio',
+nombre: 'Comercio Internacional y Aduanas',
+clave: 'CIA-DGETI',
+icon: 'globe',
+descripcion: 'Forma técnicos capaces de gestionar operaciones de comercio exterior, tramitar despachos aduanales, aplicar normativas nacionales e internacionales y administrar documentación para la importación y exportación de mercancías. Es una carrera clave para el desarrollo económico de Quintana Roo y la región fronteriza.',
+perfilEgreso: 'El egresado será capaz de: elaborar y verificar documentación aduanera y comercial; calcular impuestos y cuotas al comercio exterior; tramitar el despacho de mercancías ante las autoridades competentes; aplicar tratados y acuerdos comerciales internacionales; y gestionar la logística de transporte y distribución de bienes.',
+campoLaboral: 'Agencias aduanales, empresas de importación y exportación, empresas de logística y transporte, zonas francas, oficinas gubernamentales de comercio exterior y departamentos de comercio internacional de empresas turísticas y comerciales de la región.',
+
+                semestres: [
+                    { num: '1° Semestre', tronco: ['Álgebra', 'Inglés I', 'Química I', 'TIC', 'Lógica', 'LEOyE I'], modulo: 'Inicio de Formación Básica (Tronco Común)' },
+                    { num: '2° Semestre', tronco: ['Geometría y Trigonometría', 'Inglés II', 'Química II', 'LEOyE II'], modulo: 'Módulo I: Gestiona trámites administrativos del área de recursos humanos' },
+                    { num: '3° Semestre', tronco: ['Geometría Analítica', 'Inglés III', 'Biología', 'Ética'], modulo: 'Módulo II: Integra el capital humano a la organización (Reclutamiento y Selección)' },
+                    { num: '4° Semestre', tronco: ['Cálculo Diferencial', 'Inglés IV', 'Física I', 'Ecología'], modulo: 'Módulo III: Asiste en el control y evaluación del desempeño del capital humano' },
+                    { num: '5° Semestre', tronco: ['Cálculo Integral', 'Inglés V', 'Física II', 'CTSyV'], modulo: 'Módulo IV: Controla los procesos y cálculos de nómina y seguridad social' },
+                    { num: '6° Semestre', tronco: ['Probabilidad y Estadística', 'Temas de Filosofía', 'Asignatura Propedéutica'], modulo: 'Módulo V: Determina las remuneraciones y prestaciones del capital humano' }
+                ]
+            },
+            {
+                id: 'Contabilidad',
+                nombre: 'Contabilidad',
+                clave: 'CNT-DGETI',
+                icon: 'calculator',
+                descripcion: 'Desarrolla competencias para registrar operaciones contables y financieras de entidades económicas, formular estados financieros, calcular contribuciones fiscales y operar software contable especializado.',
+                perfilEgreso: 'Registra pólizas contables, elabora balances generales y estados de resultados, determina impuestos federales y locales y realiza auditorías internas básicas.',
+                campoLaboral: 'Despachos contables y fiscales, áreas de contraloría y finanzas en el sector turístico y comercial, instituciones bancarias y asesoría contable independiente.',
+                semestres: [
+                    { num: '1° Semestre', tronco: ['Álgebra', 'Inglés I', 'Química I', 'TIC', 'Lógica', 'LEOyE I'], modulo: 'Inicio de Formación Básica (Tronco Común)' },
+                    { num: '2° Semestre', tronco: ['Geometría y Trigonometría', 'Inglés II', 'Química II', 'LEOyE II'], modulo: 'Módulo I: Registra operaciones contables de empresas comerciales y de servicios' },
+                    { num: '3° Semestre', tronco: ['Geometría Analítica', 'Inglés III', 'Biología', 'Ética'], modulo: 'Módulo II: Opera los procesos contables dentro de un sistema electrónico (CONTPAQi)' },
+                    { num: '4° Semestre', tronco: ['Cálculo Diferencial', 'Inglés IV', 'Física I', 'Ecología'], modulo: 'Módulo III: Registra operaciones contables de una entidad fabril y costos' },
+                    { num: '5° Semestre', tronco: ['Cálculo Integral', 'Inglés V', 'Física II', 'CTSyV'], modulo: 'Módulo IV: Determina las contribuciones fiscales de personas físicas y morales' },
+                    { num: '6° Semestre', tronco: ['Probabilidad y Estadística', 'Temas de Filosofía', 'Asignatura Propedéutica'], modulo: 'Módulo V: Asiste en actividades de auditoría y análisis financiero' }
+                ]
+            },
+            {
+                id: 'Gestión e Innovación Turística',
+                nombre: 'Gestión e Innovación Turística',
+                clave: 'ELC-DGETI',
+                icon: 'cpu',
+                descripcion: 'Especialidad estratégica para el destino turístico de Cancún. Forma profesionales en técnicas culinarias nacionales e internacionales, panadería, repostería, coctelería, higiene Distintivo H y servicio de comedor.',
+                perfilEgreso: 'Prepara platillos de cocina internacional y mexicana, elabora productos de panadería y repostería, prepara bebidas y coctelería y aplica normas de sanidad e inocuidad alimentaria.',
+                campoLaboral: 'Hoteles Gran Turismo en Cancún y Riviera Maya, restaurantes de especialidad, cruceros, empresas de banquetes y emprendimiento gastronómico propio.',
+                semestres: [
+                    { num: '1° Semestre', tronco: ['Álgebra', 'Inglés I', 'Química I', 'TIC', 'Lógica', 'LEOyE I'], modulo: 'Inicio de Formación Básica (Tronco Común)' },
+                    { num: '2° Semestre', tronco: ['Geometría y Trigonometría', 'Inglés II', 'Química II', 'LEOyE II'], modulo: 'Módulo I: Mide e interpreta los parámetros de sistemas eléctricos y electrónicos' },
+                    { num: '3° Semestre', tronco: ['Geometría Analítica', 'Inglés III', 'Biología', 'Ética'], modulo: 'Módulo II: Mantiene sistemas electrónicos de aplicación industrial (Analógica y Digital)' },
+                    { num: '4° Semestre', tronco: ['Cálculo Diferencial', 'Inglés IV', 'Física I', 'Ecología'], modulo: 'Módulo III: Mantiene sistemas electrónicos con microcontroladores' },
+                    { num: '5° Semestre', tronco: ['Cálculo Integral', 'Inglés V', 'Física II', 'CTSyV'], modulo: 'Módulo IV: Mantiene sistemas automatizados con Controladores Lógicos Programables (PLC)' },
+                    { num: '6° Semestre', tronco: ['Probabilidad y Estadística', 'Temas de Filosofía', 'Asignatura Propedéutica'], modulo: 'Módulo V: Mantiene sistemas electrónicos de potencia y energías renovables' }
+                ]
+            },
+            {
+                id: 'Soporte y Mantenimiento',
+                nombre: 'Soporte y Mantenimiento',
+                clave: 'SME-DGETI',
+                icon: 'monitor-cog',
+                descripcion: 'Capacita técnicos expertos en ensamblaje, diagnóstico, mantenimiento preventivo y correctivo de hardware y software, así como en la instalación y administración de redes de área local (LAN).',
+                perfilEgreso: 'Ensambla y configura equipos de cómputo, brinda soporte técnico presencial y a distancia, implementa cableado estructurado y administra redes inalámbricas y servidores básicos.',
+                campoLaboral: 'Áreas de soporte técnico y redes en hoteles, aeropuertos, hospitales, instituciones educativas, centros de datos y empresas de servicios informáticos.',
+                semestres: [
+                    { num: '1° Semestre', tronco: ['Álgebra', 'Inglés I', 'Química I', 'TIC', 'Lógica', 'LEOyE I'], modulo: 'Inicio de Formación Básica (Tronco Común)' },
+                    { num: '2° Semestre', tronco: ['Geometría y Trigonometría', 'Inglés II', 'Química II', 'LEOyE II'], modulo: 'Módulo I: Ensambla y configura equipos de cómputo de acuerdo a requerimientos' },
+                    { num: '3° Semestre', tronco: ['Geometría Analítica', 'Inglés III', 'Biología', 'Ética'], modulo: 'Módulo II: Mantiene el hardware y software en los equipos de cómputo' },
+                    { num: '4° Semestre', tronco: ['Cálculo Diferencial', 'Inglés IV', 'Física I', 'Ecología'], modulo: 'Módulo III: Proporciona soporte técnico presencial o a distancia en software de aplicación' },
+                    { num: '5° Semestre', tronco: ['Cálculo Integral', 'Inglés V', 'Física II', 'CTSyV'], modulo: 'Módulo IV: Diseña e instala redes LAN de acuerdo a las necesidades de la organización' },
+                    { num: '6° Semestre', tronco: ['Probabilidad y Estadística', 'Temas de Filosofía', 'Asignatura Propedéutica'], modulo: 'Módulo V: Administra redes LAN y seguridad informática básica' }
+                ]
+            }
+            ,
+            {
+                id: 'Enfermeria',
+                nombre: 'Enfermeria',
+                clave: 'EF-DGETI',
+                icon: 'estetoscopio ',
+                descripcion: 'Forma profesionales técnicos capaces de brindar atención integral al paciente, aplicando conocimientos científicos, éticos y humanísticos en el cuidado de la salud. Es una carrera estratégica para la región por la gran demanda de servicios médicos y hospitalarios en Cancún y la Riviera Maya.',
+                perfilEgreso: 'El egresado será capaz de: brindar cuidados de enfermería en las diferentes etapas de la vida del ser humano; colaborar en la promoción de la salud y prevención de enfermedades; asistir en la administración de medicamentos y tratamiento; registrar y vigilar signos vitales; y trabajar en hospitales, clínicas, centros de salud y servicios de atención médica privada.',
+                campoLaboral: 'Hospitales públicos y privados, clínicas, centros de salud, consultorios médicos, instituciones de asistencia social, hogares de ancianos y servicios de enfermería a domicilio.',
+                semestres: [
+                    { num: '1° Semestre', tronco: ['Álgebra', 'Inglés I', 'Química I', 'TIC', 'Lógica', 'LEOyE I'], modulo: 'Inicio de Formación Básica (Tronco Común)' },
+                    { num: '2° Semestre', tronco: ['Geometría y Trigonometría', 'Inglés II', 'Química II', 'LEOyE II'], modulo: 'Módulo I: Prepara bases culinarias bajo estándares de higiene e inocuidad (Distintivo H)' },
+                    { num: '3° Semestre', tronco: ['Geometría Analítica', 'Inglés III', 'Biología', 'Ética'], modulo: 'Módulo II: Prepara alimentos de cocina mexicana e internacional' },
+                    { num: '4° Semestre', tronco: ['Cálculo Diferencial', 'Inglés IV', 'Física I', 'Ecología'], modulo: 'Módulo III: Elabora productos de panadería y repostería fina' },
+                    { num: '5° Semestre', tronco: ['Cálculo Integral', 'Inglés V', 'Física II', 'CTSyV'], modulo: 'Módulo IV: Prepara bebidas, coctelería y atiende el servicio en restaurante-bar' },
+                    { num: '6° Semestre', tronco: ['Probabilidad y Estadística', 'Temas de Filosofía', 'Asignatura Propedéutica'], modulo: 'Módulo V: Organiza eventos gastronómicos y administra costos de alimentos y bebidas' }
+                ]
+            }
+        ];
+
+        const catalogoTramitesInfo = [
+            { titulo: 'Constancia de Estudios', tiempo: '24 hrs hábiles', costo: 'Gratuito', desc: 'Acredita inscripción vigente y calificaciones para becas o trámites oficiales.', icon: 'file-check' },
+            { titulo: 'Historial Académico', tiempo: '48 hrs hábiles', costo: 'Gratuito', desc: 'Kardex completo con todas las asignaturas cursadas desde primer semestre.', icon: 'book-marked' },
+            { titulo: 'Reposición de Credencial', tiempo: '72 hrs hábiles', costo: '$50.00 MXN', desc: 'En caso de extravío o deterioro. Requiere fotografía digital reciente.', icon: 'id-card' },
+            { titulo: 'Justificante Escolar', tiempo: 'Inmediato', costo: 'Gratuito', desc: 'Justificación oficial de inasistencias por motivos médicos o representación institucional.', icon: 'clipboard-check' },
+            { titulo: 'Vigencia Seguro IMSS', tiempo: '24 hrs hábiles', costo: 'Gratuito', desc: 'Alta o constancia de afiliación al Seguro Facultativo para estudiantes.', icon: 'heart-pulse' }
+        ];
+
+        // Estado inicial de trámites solicitados (persistente en memoria de sesión)
+        let tramitesSolicitados = [
+            {
+                folio: 'CBT111-2026-8412',
+                tipo: 'Constancia de Estudios con Calificaciones',
+                nombre: 'Valeria Sofía Méndez Pech',
+                matricula: '24323051110142',
+                grupo: '4AM-PRG',
+                fecha: '24/11/2026',
+                estatus: 'Listo para Entrega'
+            },
+            {
+                folio: 'CBT111-2026-8459',
+                tipo: 'Constancia de Vigencia IMSS (Seguro Facultativo)',
+                nombre: 'Carlos Eduardo Chan Tun',
+                matricula: '24323051110288',
+                grupo: '4BV-ELC',
+                fecha: '26/11/2026',
+                estatus: 'En Proceso'
+            }
+        ];
+
+        // Datos de ejemplo para Boleta y Perfil
+        const alumnoDemo = {
+            nombre: 'Valeria Sofía Méndez Pech',
+            matricula: '24323051110142',
+            curp: 'MEPV080514MQRNDL09',
+            carrera: 'Técnico en Programación',
+            semestre: '4° Semestre',
+            grupo: '4AM-PRG',
+            turno: 'Matutino',
+            materias: [
+                { clave: 'MAT-401', nombre: 'Cálculo Diferencial', p1: 9.0, p2: 9.5, p3: 9.2, asistencia: 98 },
+                { clave: 'ING-402', nombre: 'Inglés IV', p1: 9.5, p2: 9.8, p3: 9.6, asistencia: 100 },
+                { clave: 'FIS-403', nombre: 'Física I', p1: 8.5, p2: 8.8, p3: 9.0, asistencia: 95 },
+                { clave: 'ECO-404', nombre: 'Ecología y Sustentabilidad', p1: 9.4, p2: 9.2, p3: 9.5, asistencia: 97 },
+                { clave: 'PRG-M3S1', nombre: 'Submódulo 1: Construye páginas Web', p1: 9.8, p2: 10.0, p3: 9.9, asistencia: 100 },
+                { clave: 'PRG-M3S2', nombre: 'Submódulo 2: Desarrolla aplicaciones que se ejecutan en el cliente', p1: 9.2, p2: 9.5, p3: 9.6, asistencia: 98 },
+                { clave: 'PRG-M3S3', nombre: 'Submódulo 3: Desarrolla aplicaciones que se ejecutan en el servidor', p1: 8.9, p2: 9.1, p3: 9.4, asistencia: 96 }
+            ]
+        };
+
+        const faqData = [
+            {
+                pregunta: '¿Cuál es el uniforme oficial del CBTis No. 111?',
+                respuesta: 'El uniforme diario consta de playera tipo polo blanca con el escudo oficial bordado del CBTis 111, pantalón de vestir gris oxford (corte recto, no entubado ni rasgado), cinturón negro y calzado escolar negro. Para actividades deportivas y talleres se utiliza el pants institucional guinda/gris y tenis negros.'
+            },
+            {
+                pregunta: '¿Cómo se asignan los turnos Matutino y Vespertino?',
+                respuesta: 'La asignación de turno y especialidad se realiza con base en el puntaje obtenido en el examen de admisión EXANI-I, la disponibilidad de cupo en cada carrera técnica y las opciones seleccionadas por el aspirante durante su registro.'
+            },
+            {
+                pregunta: '¿Todos los alumnos tienen derecho a la Beca Benito Juárez?',
+                respuesta: 'Sí. Al ser una institución pública de Educación Media Superior, todos los alumnos debidamente inscritos tienen derecho a solicitar la Beca Universal Benito Juárez. El enlace de becas del plantel publica las fechas de validación de matrícula al inicio de cada semestre.'
+            },
+            {
+                pregunta: '¿Qué es el Bachillerato Tecnológico Bivalente?',
+                respuesta: 'Significa que estudias dos cosas al mismo tiempo: el bachillerato general (que te permite ingresar a cualquier universidad pública o privada del país) y una carrera técnica especializada, obteniendo al egresar tu Certificado de Bachillerato, Título y Cédula Profesional.'
+            },
+            {
+                pregunta: '¿Qué servicios de apoyo estudiantil ofrece el plantel?',
+                respuesta: 'Contamos con Departamento de Orientación Educativa y Tutorías, enfermería escolar, seguro médico facultativo IMSS gratuito, biblioteca digital, cafetería, talleres deportivos (fútbol, básquetbol, voleibol, atletismo) y clubes culturales.'
+            }
+        ];
+
+        let currentUser = null;
+
+        // ---------------------------------------------------------
+        // NAVEGACIÓN SPA
+        // ---------------------------------------------------------
+        function navigateTo(viewId) {
+            // Ocultar todas las vistas
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // Mostrar vista seleccionada
+            const target = document.getElementById('view-' + viewId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Actualizar estado activo en barra superior
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('nav-link-active');
+            });
+            const activeNav = document.getElementById('nav-' + viewId);
+            if (activeNav) {
+                activeNav.classList.add('nav-link-active');
+            }
+
+            // Cerrar menú móvil si está abierto
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+
+            // Scroll suave al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // ---------------------------------------------------------
+        // 1. RENDERIZADO DE AVISOS Y MODAL
+        // ---------------------------------------------------------
+        function renderAvisos(categoria = 'Todos') {
+            const grid = document.getElementById('avisos-grid');
+            const filtrados = categoria === 'Todos'
+                ? avisosData
+                : avisosData.filter(a => a.categoria === categoria);
+
+            grid.innerHTML = filtrados.map(aviso => `
+                <article onclick="openAvisoModal(${aviso.id})" class="bg-white rounded-2xl p-6 border border-gray-200/90 shadow-sm hover:shadow-md hover:border-guinda/40 transition cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-guinda-soft text-guinda">${aviso.categoria}</span>
+                            <span class="text-xs text-gray-400 flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${aviso.fecha}
+                            </span>
+                        </div>
+                        <h3 class="font-heading font-bold text-gray-900 text-base group-hover:text-guinda transition leading-snug mb-2">
+                            ${aviso.titulo}
+                        </h3>
+                        <p class="text-xs text-gray-600 leading-relaxed line-clamp-3">
+                            ${aviso.resumen}
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-guinda">
+                        <span>Leer comunicado completo</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterAvisos(categoria) {
+            document.querySelectorAll('.aviso-filter-btn').forEach(btn => {
+                if (btn.textContent.trim() === categoria) {
+                    btn.className = 'aviso-filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-guinda text-white transition';
+                } else {
+                    btn.className = 'aviso-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-guinda transition';
+                }
+            });
+            renderAvisos(categoria);
+        }
+
+        function openAvisoModal(id) {
+            const aviso = avisosData.find(a => a.id === id);
+            if (!aviso) return;
+
+            document.getElementById('modal-aviso-cat').textContent = aviso.categoria;
+            document.getElementById('modal-aviso-fecha').textContent = aviso.fecha;
+            document.getElementById('modal-aviso-titulo').textContent = aviso.titulo;
+            document.getElementById('modal-aviso-contenido').innerHTML = aviso.contenido;
+
+            document.getElementById('aviso-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeAvisoModal() {
+            document.getElementById('aviso-modal').classList.add('hidden');
+        }
+
+        // ---------------------------------------------------------
+        // 2. RENDERIZADO DE OFERTA EDUCATIVA Y PLANES DE ESTUDIO
+        // ---------------------------------------------------------
+        function initCarreras() {
+            const tabsContainer = document.getElementById('carreras-tabs');
+            tabsContainer.innerHTML = carrerasData.map((c, idx) => `
+                <button onclick="selectCarrera('${c.id}')" id="tab-carrera-${c.id}" class="carrera-tab-btn p-4 rounded-2xl border text-left transition flex flex-col justify-between gap-2 ${idx === 0 ? 'bg-guinda text-white border-guinda shadow-md' : 'bg-white text-gray-700 border-gray-200 hover:border-guinda'}">
+                    <i data-lucide="${c.icon}" class="w-5 h-5 ${idx === 0 ? 'text-dorado-light' : 'text-guinda'}"></i>
+                    <span class="font-heading font-bold text-xs leading-tight">${c.nombre}</span>
+                </button>
+            `).join('');
+
+            selectCarrera(carrerasData[0].id);
+        }
+
+        function selectCarrera(carreraId) {
+            const carrera = carrerasData.find(c => c.id === carreraId);
+            if (!carrera) return;
+
+            // Actualizar estilos de pestañas
+            document.querySelectorAll('.carrera-tab-btn').forEach(btn => {
+                const isSelected = btn.id === 'tab-carrera-' + carreraId;
+                btn.className = `carrera-tab-btn p-4 rounded-2xl border text-left transition flex flex-col justify-between gap-2 ${isSelected ? 'bg-guinda text-white border-guinda shadow-md' : 'bg-white text-gray-700 border-gray-200 hover:border-guinda'}`;
+                const icon = btn.querySelector('svg');
+                if (icon) {
+                    icon.setAttribute('class', `w-5 h-5 ${isSelected ? 'text-dorado-light' : 'text-guinda'}`);
+                }
+            });
+
+            // Renderizar detalle
+            const detailContainer = document.getElementById('carrera-detail-container');
+            detailContainer.innerHTML = `
+                <div class="bg-gradient-to-r from-guinda-dark to-guinda p-6 sm:p-8 text-white border-b-4 border-dorado">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-white/15 text-dorado-light text-xs font-bold tracking-wider uppercase">${carrera.clave} • Carrera Técnica</span>
+                            <h2 class="text-2xl sm:text-3xl font-heading font-bold mt-2">Técnico en ${carrera.nombre}</h2>
+                        </div>
+                        <button onclick="solicitarInfoCarrera('${carrera.nombre}')" class="px-5 py-2.5 rounded-xl bg-dorado text-gray-900 font-semibold text-xs hover:bg-dorado-light transition shrink-0 self-start md:self-auto">
+                            Solicitar Orientación de Carrera
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-8">
+                    <!-- Descripción, Perfil y Campo Laboral -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200/70">
+                            <h3 class="text-sm font-heading font-bold text-guinda uppercase tracking-wide mb-2 flex items-center gap-2">
+                                <i data-lucide="info" class="w-4 h-4"></i> Descripción General
+                            </h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">${carrera.descripcion}</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200/70">
+                            <h3 class="text-sm font-heading font-bold text-guinda uppercase tracking-wide mb-2 flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-4 h-4"></i> Perfil de Egreso
+                            </h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">${carrera.perfilEgreso}</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200/70">
+                            <h3 class="text-sm font-heading font-bold text-guinda uppercase tracking-wide mb-2 flex items-center gap-2">
+                                <i data-lucide="briefcase" class="w-4 h-4"></i> Campo Laboral
+                            </h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">${carrera.campoLaboral}</p>
+                        </div>
+                    </div>
+
+                    <!-- Malla Curricular por Semestres -->
+                    <div>
+                        <h3 class="text-lg font-heading font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="layers" class="w-5 h-5 text-guinda"></i>
+                            <span>Mapa Curricular por Semestre (Componente Básico y Profesional)</span>
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${carrera.semestres.map(sem => `
+                                <div class="border border-gray-200 rounded-2xl p-5 hover:border-guinda/50 transition bg-white flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
+                                            <span class="font-heading font-bold text-guinda text-sm">${sem.num}</span>
+                                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-gray-100 text-gray-600">DGETI</span>
+                                        </div>
+                                        <p class="text-[11px] font-bold uppercase text-gray-400 mb-1.5">Componente Básico (Tronco Común):</p>
+                                        <ul class="text-xs text-gray-600 space-y-1 mb-4">
+                                            ${sem.tronco.map(m => `<li class="flex items-center gap-1.5"><span class="w-1 h-1 rounded-full bg-gray-400"></span> ${m}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                    <div class="bg-dorado-soft border border-dorado/30 rounded-xl p-3">
+                                        <span class="text-[10px] font-bold uppercase text-dorado-dark block mb-0.5">Formación Profesional:</span>
+                                        <p class="text-xs font-semibold text-gray-800 leading-snug">${sem.modulo}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            lucide.createIcons();
+        }
+
+        function solicitarInfoCarrera(nombreCarrera) {
+            navigateTo('nuevo-ingreso');
+            document.getElementById('duda-tema').value = 'Elección de Carrera Técnica';
+            document.getElementById('duda-mensaje').value = `Hola, me gustaría recibir mayor información sobre los requisitos y talleres de la carrera Técnico en ${nombreCarrera}.`;
+            document.getElementById('duda-nombre').focus();
+        }
+
+        // ---------------------------------------------------------
+        // 3. TRÁMITES ESCOLARES EN LÍNEA
+        // ---------------------------------------------------------
+        function renderCatalogoTramites() {
+            const container = document.getElementById('catalogo-tramites');
+            container.innerHTML = catalogoTramitesInfo.map(t => `
+                <div class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-9 h-9 rounded-xl bg-guinda-soft text-guinda flex items-center justify-center mb-3">
+                            <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-gray-900 text-sm mb-1">${t.titulo}</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-3">${t.desc}</p>
+                    </div>
+                    <div class="pt-2 border-t border-gray-100 flex justify-between text-[11px] font-semibold">
+                        <span class="text-gray-600">${t.tiempo}</span>
+                        <span class="text-guinda">${t.costo}</span>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function handleTramiteSubmit(e) {
+            e.preventDefault();
+            const matriculaInput = document.getElementById('tramite-matricula');
+            const errorMat = document.getElementById('error-matricula');
+            const matricula = matriculaInput.value.trim();
+
+            // Validación estricta de 14 dígitos numéricos
+            if (!/^\d{14}$/.test(matricula)) {
+                errorMat.classList.remove('hidden');
+                matriculaInput.focus();
+                return;
+            }
+            errorMat.classList.add('hidden');
+
+            const tipo = document.getElementById('tramite-tipo').value;
+            const nombre = document.getElementById('tramite-nombre').value.trim();
+            const grupo = document.getElementById('tramite-grupo').value.trim().toUpperCase();
+
+            // Generar folio único
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const folio = `CBT111-2026-${randomNum}`;
+            const hoy = new Date().toLocaleDateString('es-MX');
+
+            tramitesSolicitados.unshift({
+                folio,
+                tipo,
+                nombre,
+                matricula,
+                grupo,
+                fecha: hoy,
+                estatus: 'Recibido en Ventanilla'
+            });
+
+            // Mostrar alerta de éxito
+            document.getElementById('nuevo-folio-code').textContent = folio;
+            document.getElementById('folio-alert').classList.remove('hidden');
+
+            // Resetear formulario y actualizar tabla
+            document.getElementById('form-tramite').reset();
+            renderTramitesTable();
+        }
+
+        function renderTramitesTable() {
+            const tbody = document.getElementById('tabla-tramites-body');
+            const query = document.getElementById('buscar-folio').value.trim().toLowerCase();
+
+            const filtrados = tramitesSolicitados.filter(t =>
+                t.folio.toLowerCase().includes(query) ||
+                t.matricula.includes(query) ||
+                t.nombre.toLowerCase().includes(query)
+            );
+
+            if (filtrados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-gray-400">No se encontraron solicitudes con ese criterio de búsqueda.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtrados.map(t => {
+                let badgeClass = 'bg-amber-100 text-amber-800';
+                if (t.estatus === 'Listo para Entrega') badgeClass = 'bg-emerald-100 text-emerald-800';
+                if (t.estatus === 'Recibido en Ventanilla') badgeClass = 'bg-blue-100 text-blue-800';
+
+                return `
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="py-3.5 px-3 font-mono font-bold text-guinda">${t.folio}</td>
+                        <td class="py-3.5 px-3 font-medium text-gray-800">${t.tipo}</td>
+                        <td class="py-3.5 px-3">
+                            <span class="font-semibold text-gray-900 block">${t.nombre}</span>
+                            <span class="font-mono text-[11px] text-gray-500">${t.matricula} • ${t.grupo}</span>
+                        </td>
+                        <td class="py-3.5 px-3 text-gray-500">${t.fecha}</td>
+                        <td class="py-3.5 px-3">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${t.estatus}</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ---------------------------------------------------------
+        // 4. CONSULTA DE CALIFICACIONES (BOLETA DIGITAL)
+        // ---------------------------------------------------------
+        function cargarBoletaEjemplo() {
+            document.getElementById('boleta-matricula-input').value = alumnoDemo.matricula;
+            renderBoleta(alumnoDemo);
+        }
+
+        function buscarBoleta() {
+            const input = document.getElementById('boleta-matricula-input').value.trim();
+            const errorEl = document.getElementById('boleta-error');
+
+            if (!/^\d{14}$/.test(input)) {
+                errorEl.textContent = 'Por favor ingresa una matrícula válida de 14 dígitos numéricos (o presiona "Cargar datos de ejemplo").';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+
+            // Si coincide con demo o con el usuario registrado, mostrar sus datos; si es otra matrícula válida, generar boleta simulada coherente
+            if (currentUser && currentUser.matricula === input) {
+                renderBoleta({
+                    ...alumnoDemo,
+                    nombre: currentUser.nombre,
+                    matricula: currentUser.matricula,
+                    carrera: 'Técnico en ' + currentUser.carrera,
+                    grupo: `${currentUser.grupo} • ${currentUser.turno}`
+                });
+            } else if (input === alumnoDemo.matricula) {
+                renderBoleta(alumnoDemo);
+            } else {
+                renderBoleta({
+                    ...alumnoDemo,
+                    nombre: 'Estudiante Registrado SISEEMS',
+                    matricula: input,
+                    grupo: '4BM • Vespertino'
+                });
+            }
+        }
+
+        function renderBoleta(data) {
+            document.getElementById('boleta-alumno-nombre').textContent = data.nombre;
+            document.getElementById('boleta-alumno-matricula').textContent = data.matricula;
+            document.getElementById('boleta-alumno-carrera').textContent = data.carrera;
+            document.getElementById('boleta-alumno-grupo').textContent = `${data.semestre} • ${data.grupo} • ${data.turno}`;
+
+            const tbody = document.getElementById('boleta-materias-body');
+            let sumaPromedios = 0;
+            let sumaAsistencia = 0;
+
+            tbody.innerHTML = data.materias.map(m => {
+                const prom = ((m.p1 + m.p2 + m.p3) / 3);
+                sumaPromedios += prom;
+                sumaAsistencia += m.asistencia;
+                const aprobado = prom >= 6.0 && m.asistencia >= 80;
+
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="py-3 px-3 font-mono text-xs text-gray-500">${m.clave}</td>
+                        <td class="py-3 px-3 font-medium text-gray-900 text-xs sm:text-sm">${m.nombre}</td>
+                        <td class="py-3 px-3 text-center text-gray-700">${m.p1.toFixed(1)}</td>
+                        <td class="py-3 px-3 text-center text-gray-700">${m.p2.toFixed(1)}</td>
+                        <td class="py-3 px-3 text-center text-gray-700">${m.p3.toFixed(1)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-gray-900">${prom.toFixed(1)}</td>
+                        <td class="py-3 px-3 text-center text-xs font-semibold text-gray-600">${m.asistencia}%</td>
+                        <td class="py-3 px-3 text-center">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${aprobado ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                                ${aprobado ? 'Aprobado' : 'Reprobado'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const promGeneral = (sumaPromedios / data.materias.length).toFixed(2);
+            const asistGlobal = Math.round(sumaAsistencia / data.materias.length);
+
+            document.getElementById('boleta-promedio-general').textContent = promGeneral;
+            document.getElementById('boleta-asistencia-global').textContent = asistGlobal + '%';
+
+            document.getElementById('printable-boleta').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // ---------------------------------------------------------
+        // 5. ORIENTACIÓN NUEVO INGRESO (FAQ Y BUZÓN)
+        // ---------------------------------------------------------
+        function renderFAQ() {
+            const container = document.getElementById('faq-accordion');
+            container.innerHTML = faqData.map((item, index) => `
+                <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+                    <button onclick="toggleFAQ(${index})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition focus:outline-none">
+                        <span class="font-heading font-semibold text-sm text-gray-900">${item.pregunta}</span>
+                        <i data-lucide="chevron-down" id="faq-icon-${index}" class="w-4 h-4 text-guinda shrink-0 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-body-${index}" class="hidden px-5 pb-4 text-xs text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                        ${item.respuesta}
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function toggleFAQ(index) {
+            const body = document.getElementById('faq-body-' + index);
+            const icon = document.getElementById('faq-icon-' + index);
+            body.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function handleDudaSubmit(e) {
+            e.preventDefault();
+            const ticket = 'ORI-' + Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('duda-ticket').textContent = ticket;
+            document.getElementById('duda-confirmacion').classList.remove('hidden');
+            document.getElementById('form-dudas').reset();
+            lucide.createIcons();
+        }
+
+        // ---------------------------------------------------------
+        // 6. PERFIL ESCOLAR DEL ALUMNO (PORTAL ESTUDIANTIL)
+        // ---------------------------------------------------------
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('form-login-alumno');
+            const regForm = document.getElementById('form-register-alumno');
+            const tabLogin = document.getElementById('tab-auth-login');
+            const tabReg = document.getElementById('tab-auth-register');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                tabLogin.className = 'py-2 rounded-lg bg-white text-guinda shadow-sm transition';
+                tabReg.className = 'py-2 rounded-lg text-gray-600 hover:text-gray-900 transition';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                tabReg.className = 'py-2 rounded-lg bg-white text-guinda shadow-sm transition';
+                tabLogin.className = 'py-2 rounded-lg text-gray-600 hover:text-gray-900 transition';
+            }
+        }
+
+        function loginDemoAlumno() {
+            setAlumnoSession({
+                nombre: alumnoDemo.nombre,
+                matricula: alumnoDemo.matricula,
+                curp: alumnoDemo.curp,
+                carrera: 'Programación',
+                grupo: '4° Semestre • 4AM-PRG',
+                turno: 'Matutino'
+            });
+        }
+
+        function handleLoginAlumno(e) {
+            e.preventDefault();
+            const mat = document.getElementById('login-matricula').value.trim();
+            if (!/^\d{14}$/.test(mat)) {
+                return;
+            }
+            setAlumnoSession({
+                nombre: mat === alumnoDemo.matricula ? alumnoDemo.nombre : 'Alumno CBTis 111',
+                matricula: mat,
+                curp: alumnoDemo.curp,
+                carrera: 'Programación',
+                grupo: '4° Semestre • 4AM',
+                turno: 'Matutino'
+            });
+        }
+
+        function handleRegisterAlumno(e) {
+            e.preventDefault();
+            const mat = document.getElementById('reg-matricula').value.trim();
+            if (!/^\d{14}$/.test(mat)) return;
+
+            setAlumnoSession({
+                nombre: document.getElementById('reg-nombre').value.trim(),
+                matricula: mat,
+                curp: document.getElementById('reg-curp').value.trim().toUpperCase(),
+                carrera: document.getElementById('reg-carrera').value,
+                grupo: document.getElementById('reg-grupo').value.trim(),
+                turno: document.getElementById('reg-turno').value
+            });
+        }
+
+        function setAlumnoSession(user) {
+            currentUser = user;
+
+            // Actualizar etiquetas de navegación
+            const primerNombre = user.nombre.split(' ')[0];
+            document.getElementById('header-user-label').textContent = primerNombre;
+            document.getElementById('mobile-user-label').textContent = 'Perfil: ' + primerNombre;
+
+            // Poblar Dashboard y Credencial Digital
+            const iniciales = user.nombre.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase();
+            document.getElementById('dash-avatar').textContent = iniciales || 'AL';
+            document.getElementById('dash-nombre').textContent = user.nombre;
+            document.getElementById('cred-nombre').textContent = user.nombre;
+            document.getElementById('cred-carrera').textContent = 'Técnico en ' + user.carrera;
+            document.getElementById('cred-grupo').textContent = `${user.grupo} • Turno ${user.turno}`;
+            document.getElementById('cred-matricula').textContent = user.matricula;
+            document.getElementById('cred-curp').textContent = user.curp;
+            document.getElementById('dash-turno-badge').textContent = 'Turno ' + user.turno;
+
+            // Poblar Horario Semanal según turno
+            const horarios = user.turno === 'Matutino'
+                ? [
+                    { hora: '07:00 - 08:40', lun: 'Cálculo Diferencial', mar: 'Módulo Prof. III', mie: 'Cálculo Diferencial', jue: 'Módulo Prof. III', vie: 'Física I' },
+                    { hora: '08:40 - 10:20', lun: 'Módulo Prof. III', mar: 'Inglés IV', mie: 'Módulo Prof. III', jue: 'Ecología', vie: 'Módulo Prof. III' },
+                    { hora: '10:50 - 12:30', lun: 'Física I', mar: 'Ecología', mie: 'Inglés IV', jue: 'Física I', vie: 'Tutorías' },
+                    { hora: '12:30 - 14:00', lun: 'Inglés IV', mar: 'Taller / Lab.', mie: 'Tutorías', jue: 'Taller / Lab.', vie: 'Deportes' }
+                ]
+                : [
+                    { hora: '14:00 - 15:40', lun: 'Cálculo Diferencial', mar: 'Módulo Prof. III', mie: 'Cálculo Diferencial', jue: 'Módulo Prof. III', vie: 'Física I' },
+                    { hora: '15:40 - 17:20', lun: 'Módulo Prof. III', mar: 'Inglés IV', mie: 'Módulo Prof. III', jue: 'Ecología', vie: 'Módulo Prof. III' },
+                    { hora: '17:50 - 19:30', lun: 'Física I', mar: 'Ecología', mie: 'Inglés IV', jue: 'Física I', vie: 'Tutorías' },
+                    { hora: '19:30 - 21:00', lun: 'Inglés IV', mar: 'Taller / Lab.', mie: 'Tutorías', jue: 'Taller / Lab.', vie: 'Cultura' }
+                ];
+
+            document.getElementById('dash-horario-body').innerHTML = horarios.map(h => `
+                <tr>
+                    <td class="py-2.5 px-3 font-mono font-semibold text-guinda whitespace-nowrap">${h.hora}</td>
+                    <td class="py-2.5 px-3">${h.lun}</td>
+                    <td class="py-2.5 px-3">${h.mar}</td>
+                    <td class="py-2.5 px-3">${h.mie}</td>
+                    <td class="py-2.5 px-3">${h.jue}</td>
+                    <td class="py-2.5 px-3">${h.vie}</td>
+                </tr>
+            `).join('');
+
+            // Alternar vistas
+            document.getElementById('perfil-login-view').classList.add('hidden');
+            document.getElementById('perfil-dashboard-view').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function logoutAlumno() {
+            currentUser = null;
+            document.getElementById('header-user-label').textContent = 'Portal Alumno';
+            document.getElementById('mobile-user-label').textContent = 'Acceder a Perfil Escolar';
+            document.getElementById('perfil-dashboard-view').classList.add('hidden');
+            document.getElementById('perfil-login-view').classList.remove('hidden');
+        }
+
+        function verMiBoletaDesdePerfil() {
+            if (!currentUser) return;
+            navigateTo('calificaciones');
+            document.getElementById('boleta-matricula-input').value = currentUser.matricula;
+            buscarBoleta();
+        }
+
+        // Inicialización al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAvisos('Todos');
+            initCarreras();
+            renderCatalogoTramites();
+            renderTramitesTable();
+            renderFAQ();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
